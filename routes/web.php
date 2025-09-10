@@ -31,7 +31,8 @@ Route::post("editstudent",[UserController::class, "editstudent"]);
 
 //-------------------------------------------------------------------------------------------------------------
 
-Route::post("updatestudent",[UserController::class , "updatestudent"]);
+// Route::post("updatestudent",[UserController::class , "updatestudent"]);
+Route::put("updatestudent/{id}",[UserController::class,"updatestudent"]);
 
 //---------------------------------------------------------------------------------------------------------------
 

@@ -11,26 +11,25 @@ class UserController extends Controller
     function addstudent(Request $request)
     {
         $request->validate([
-            "name"          => "required|string|min:3|max:50",
-            "email"         => "required|email|unique:users,email|max:100",
-            "password"      => "required|string|min:6|max:20",
-            "department"    => "required|string|max:50",
-            "batch"         => "required||min:1|max:20",
+            "name" => "required|string|min:3|max:50",
+            "email" => "required|email|unique:users,email|max:100",
+            "password" => "required|string|min:6|max:20",
+            "department" => "required|string|max:50",
+            "batch" => "required||min:1|max:20",
         ]);
 
 
         $student = new student();
-        $student->name          = $request->name;
-        $student->email         = $request->email;
-        $student->password      = Hash::make($request->password); 
-        $student->department    = $request->department;
-        $student->batch         = $request->batch;
-        $result                 = $student->save();
-
+        $student->name = $request->name;
+        $student->email = $request->email;
+        $student->password = Hash::make($request->password);
+        $student->department = $request->department;
+        $student->batch = $request->batch;
+        $result = $student->save();
         if ($result) {
-            return redirect()->back()->with("success", " Record Inserted Successfully");
+            return redirect("studentslist")->with("success", "Record Added successfully");
         } else {
-            return redirect()->back()->with("error", " Failed to Insert Record");
+            return redirect("studentslist")->with("error", "Failed to Add record. Please try again!");
         }
 
     }
@@ -56,29 +55,30 @@ class UserController extends Controller
     }
 
 
-    function updatestudent(Request $request)
+    function updatestudent(Request $request, $id)
     {
         // return "okay";
-      
+
         $request->validate([
-            'name'          => 'required|string|min:3|max:100',
-            'email'         => 'required|email|unique:students,email,' . $request->id, 
-            'department'    => 'required|string|max:100',
-            'batch'         => 'required|string|max:50'
+            'name' => 'required|string|min:3|max:100',
+            'email' => 'required|email|unique:students,email,' . $id,
+            'department' => 'required|string|max:100',
+            'batch' => 'required|string|max:50'
         ]);
 
 
-        $student = Student::find($request->id);
-        $student->name          = $request->name;
-        $student->email         = $request->email;
-        $student->department    = $request->department;
-        $student->batch         = $request->batch;
-        $result                 = $student->update();
+        $student = Student::find($id);
+        $student->name = $request->name;
+        $student->email = $request->email;
+        $student->department = $request->department;
+        $student->batch = $request->batch;
+        $result = $student->update();
         if ($result) {
-            return redirect()->back()->with("success", "Record Updated Successfully");
+            return redirect("studentslist")->with("success", "Record updated successfully");
         } else {
-            return redirect()->back()->with("error", "Failed to update record. Please try again!");
+            return redirect("studentslist")->with("error", "Failed to update record. Please try again!");
         }
+
 
 
     }
